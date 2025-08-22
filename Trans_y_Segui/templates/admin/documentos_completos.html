@@ -1,0 +1,310 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+    <div class="border-b border-gray-300">
+        <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+            <h1 class="py-2 px-1 border-b-2 border-primary text-primary">Documentos completos</h1>
+        </nav>
+    </div>
+</div>
+
+<div class="ml-[30px] p-6 mb-4">
+    <button id="btn-volver" class="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+        <span class="material-symbols-rounded mr-1">arrow_back</span>
+        <span>Volver atrás</span>
+    </button>
+</div>
+
+<template id="template-particion">
+    <div class="contenedor-particion ml-[30px] p-6 transition-all duration-300">
+        <div class="max-w-6xl mx-auto bg-white p-8 rounded shadow-md text-sm text-gray-800">
+
+            <!-- Encabezado -->
+            <div class="text-center mb-4">
+                <h1 class="text-2xl font-bold">Ortrack</h1>
+                <p class="italic">Documento de Envio</p>
+            </div>
+
+
+            <!-- Tabla cliente -->
+            <table class="w-full border-collapse border border-black text-center mb-0">
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Nombre de cliente</th>
+                    <th class="border border-black p-2 font-bold text-black">Fecha</th>
+                </tr>
+                <tr>
+                    <td class="cliente-nombre border border-black p-2">...</td>
+                    <td class="cliente-fecha border border-black p-2">...</td>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Punto de recogida</th>
+                    <th class="border border-black p-2 font-bold text-black">Punto de Entrega</th>
+                </tr>
+                <tr>
+                    <td class="cliente-origen border border-black p-2">...</td>
+                    <td class="cliente-destino border border-black p-2">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Detalles de Bloque de Envío -->
+            <table class="w-full border-collapse border-x border-b border-black border-t-0 text-center mb-0">
+                <tr>
+                    <th colspan="3" class="border border-black p-2 font-bold text-black">Detalles de Bloque de Envío</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Día</th>
+                    <th class="border border-black p-2 font-bold text-black">Hora de Recogida</th>
+                    <th class="border border-black p-2 font-bold text-black">Hora de Entrega</th>
+                </tr>
+                <tr>
+                    <td class="detalle-dia border border-black p-2">...</td>
+                    <td class="detalle-hora-recogida border border-black p-2">...</td>
+                    <td class="detalle-hora-entrega border border-black p-2">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Instrucciones -->
+            <table class="w-full border-collapse border-x border-b border-black border-t-0 text-center mb-0">
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Instrucciones en punto de recogida</th>
+                    <th class="border border-black p-2 font-bold text-black">Instrucciones en punto de entrega</th>
+                </tr>
+                <tr>
+                    <td class="instrucciones-recogida border border-black p-2">...</td>
+                    <td class="instrucciones-entrega border border-black p-2">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Transportista -->
+            <table class="w-full border-collapse border-x border-b border-black border-t-0 text-center mb-0">
+                <tr>
+                    <th colspan="3" class="border border-black p-2 font-bold text-black">Transportista</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Nombre y Apellido</th>
+                    <th class="border border-black p-2 font-bold text-black">Teléfono</th>
+                    <th class="border border-black p-2 font-bold text-black">CI</th>
+                </tr>
+                <tr>
+                    <td class="transportista-nombre border border-black p-2">...</td>
+                    <td class="transportista-telefono border border-black p-2">...</td>
+                    <td class="transportista-ci border border-black p-2">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Vehículo -->
+            <table class="tabla-vehiculo w-full border-collapse border-x border-b border-black border-t-0 text-center mb-0">
+                <tr>
+                    <th colspan="2" class="border border-black p-2 font-bold text-black">Vehículo</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Tipo</th>
+                    <th class="border border-black p-2 font-bold text-black">Placa</th>
+                </tr>
+                <tr>
+                    <td class="vehiculo-tipo border border-black p-2">...</td>
+                    <td class="vehiculo-placa border border-black p-2">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Transporte -->
+            <table class="tabla-transporte w-full border-collapse border-x border-b border-black border-t-0 text-center table-fixed mb-0">
+                <tr>
+                    <th colspan="2" class="border border-black p-2 font-bold text-black">Transporte</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black w-1/2">Tipo</th>
+                    <th class="border border-black p-2 font-bold text-black w-1/2">Descripción</th>
+                </tr>
+                <tr>
+                    <td class="transporte-tipo border border-black p-2 w-1/2">...</td>
+                    <td class="transporte-descripcion border border-black p-2 w-1/2 text-center">...</td>
+                </tr>
+            </table>
+
+            <!-- Tabla: Detalles de Cargamento -->
+            <table class="tabla-cargamento w-full border-collapse border-x border-b border-black border-t-0 text-center mb-6">
+                <tr>
+                    <th colspan="5" class="border border-black p-2 font-bold text-black">Detalles de cargamento</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black">Tipo</th>
+                    <th class="border border-black p-2 font-bold text-black">Variedad</th>
+                    <th class="border border-black p-2 font-bold text-black">Empaquetado</th>
+                    <th class="border border-black p-2 font-bold text-black">Cantidad</th>
+                    <th class="border border-black p-2 font-bold text-black">Peso Kg</th>
+                </tr>
+                <!-- Aquí se agregarán las filas dinámicamente -->
+            </table>
+
+            <!-- Sección de Firma -->
+            <!-- Sección de Firma -->
+            <div class="seccion-firma flex justify-between items-end mt-16 mb-16 px-12">
+
+                <!-- Firma del Transportista -->
+                <div class="firma-transportista flex flex-col items-center">
+                    <img class="firma-img h-24 mb-2" alt="Firma del Transportista" />
+                    <div class="w-[320px] border-t-2 border-black mb-2"></div>
+                    <p class="text-base font-semibold text-gray-800">Firma del Transportista</p>
+                </div>
+
+                <!-- Firma del Cliente -->
+                <div class="firma-cliente flex flex-col items-center">
+                    <img class="firma-img h-24 mb-2" alt="Firma del Cliente" />
+                    <div class="w-[320px] border-t-2 border-black mb-2"></div>
+                    <p class="text-base font-semibold text-gray-800">Firma del Cliente</p>
+                </div>
+
+            </div>
+
+
+
+            <table id="tabla-checklist" class="w-full border-collapse border border-black text-center table-fixed">
+                <colgroup>
+                    <col style="width: 70%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                <tr>
+                    <th colspan="3" class="border border-black p-2 font-bold text-black text-center">Registro de condiciones de transporte</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black text-left">Condiciones de Transporte</th>
+                    <th class="border border-black p-2 font-bold text-black">Sí</th>
+                    <th class="border border-black p-2 font-bold text-black">No</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">1. ¿El vehículo estaba limpio y en buenas condiciones al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">2. ¿La carga fue asegurada correctamente para evitar movimientos?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">3. ¿El transporte contaba con control de temperatura si era necesario?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">4. ¿La documentación del envío estaba completa y correcta?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">5. ¿El GPS del vehículo funcionaba correctamente?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">6. ¿Se realizaron las instrucciones de recogida según lo establecido?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">7. ¿La comunicación con el transportista era funcional?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-condicion">
+                    <td class="border border-black p-2 text-left">8. ¿El estado general de la carga era aceptable?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="observacion-checklist border border-black p-2 font-semibold text-left">Observación:</td>
+                </tr>
+                </tbody>
+            </table>
+
+
+            <!-- Tabla de incidentes de transporte -->
+            <table id="tabla-incidentes-transporte" class="w-full border-collapse border border-black text-center table-fixed">
+                <colgroup>
+                    <col style="width: 70%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                </colgroup>
+                <thead>
+                <tr>
+                    <th colspan="3" class="border border-black p-2 font-bold text-black text-center">Registro de incidentes de transporte</th>
+                </tr>
+                <tr>
+                    <th class="border border-black p-2 font-bold text-black text-left">Incidentes de transporte</th>
+                    <th class="border border-black p-2 font-bold text-black">Sí</th>
+                    <th class="border border-black p-2 font-bold text-black">No</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">1. ¿El vehículo estaba limpio y en buenas condiciones al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">2. ¿La carga fue asegurada correctamente para evitar movimientos?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">3. ¿El transporte contaba con control de temperatura si era necesario?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">4. ¿La documentación del envío estaba completa y correcta?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">5. ¿El GPS del vehículo funcionaba correctamente?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">6. ¿Se realizaron las instrucciones de recogida según lo establecido?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">7. ¿El nivel de combustible era adecuado al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">8. ¿El nivel de combustible era adecuado al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">9. ¿El nivel de combustible era adecuado al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr class="fila-incidente">
+                    <td class="border border-black p-2 text-left">10. ¿El nivel de combustible era adecuado al inicio del viaje?</td>
+                    <td class="border border-black p-2"></td>
+                    <td class="border border-black p-2"></td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="observacion-incidente border border-black p-2 font-semibold text-left">Observación:</td>
+                </tr>
+                </tbody>
+            </table>
+
+
+        </div>
+    </div>
+</template>
+
+<div class="contenedor-principal"></div>
+
+
+<div class="text-center my-6">
+    <button id="btnDescargarPDF" class="bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700">
+        Descargar PDF
+    </button>
+</div>

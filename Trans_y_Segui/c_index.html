@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>index</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0140CD',
+            light: '#EEF2FF',
+            dark: '#151A2D',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+
+<body>
+
+<button class="sidebar-menu-button">
+  <span class="material-symbols-rounded">menu</span>
+</button>
+
+<aside id="sidebar" class="sidebar">
+  <!--Sidebar-->
+  <header class="sidebar-header">
+    <a href="#" class="header-logo flex items-center gap-2">
+      <img src="imagenes/Logo_Camion.png" alt="Camión" class="ml-[4px] w-10 h-10 object-contain" />
+      <span class="logo-title text-white text-lg font-semibold transition-all duration-300">OrgTrack</span>
+    </a>
+    <button class="sidebar-toggler">
+      <span class="material-symbols-rounded">chevron_left</span>
+    </button>
+  </header>
+
+
+  <nav class="sidebar-nav">
+
+    <ul class="nav-list primary-nav">
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="material-symbols-rounded">add</span>
+          <span class="nav-label">Nuevo envío</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li class="nav-item"><a class="nav-link dropdown-title">Nuevo Envío</a></li>
+        </ul>
+      </li>
+
+
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="material-symbols-rounded">package_2</span>
+          <span class="nav-label">Envios</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li class="nav-item"><a class="nav-link dropdown-title">Envios</a></li>
+        </ul>
+      </li>
+
+
+      <li class="nav-item">
+        <a href="#" class="nav-link">
+          <span class="material-symbols-rounded">location_on</span>
+          <span class="nav-label">Direcciones Guardadas</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li class="nav-item"><a class="nav-link dropdown-title">Direcciones</a></li>
+        </ul>
+      </li>
+
+
+      <li class="nav-item">
+        <a href="#" class="nav-link" >
+          <span class="material-symbols-rounded">description</span>
+          <span class="nav-label">Documentos</span>
+        </a>
+        <ul class="dropdown-menu">
+          <li class="nav-item"><a class="nav-link dropdown-title">Documentos</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <ul class="nav-list secondary-nav">
+          <li class="nav-item">
+            <a href="#" class="nav-link" id="cerrarSesion">
+              <span class="material-symbols-rounded">logout</span>
+              <span class="nav-label">Cerrar sesión</span>
+            </a>
+            <ul class="dropdown-menu">
+              <li class="nav-item"><a class="nav-link dropdown-title">Cerrar sesión</a></li>
+            </ul>
+          </li>
+        </ul>
+
+  </nav>
+</aside>
+
+<main id="main-content" class="pt-[100px] transition-all duration-300">
+  <div id="view-wrapper" class="transition-all duration-300 ml-[270px] px-4">
+    <!-- Aquí se cargarán los fragmentos -->
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+<script src="js/config/api-config.js"></script>
+<script src="js/cliente/c_script.js"></script>
+
+
+</body>
+</html>

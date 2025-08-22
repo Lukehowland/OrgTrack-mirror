@@ -1,0 +1,50 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+  <div class="border-b border-gray-300">
+    <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+      <h1 class="py-2 px-1 border-b-2 border-primary text-primary">Clientes y Documentos</h1>
+    </nav>
+  </div>
+</div>
+
+<div id="clientes-wrapper" class="transition-all duration-300 ml-0 pr-6 w-full">
+  <div class="w-full max-w-7xl mx-auto bg-white p-6 pb-8 mb-10 rounded-lg shadow max-h-[85vh] flex flex-col overflow-hidden">
+
+    <h1 class="text-2xl font-bold text-primary mb-2">Lista de Clientes</h1>
+    <p class="text-sm text-gray-500 mb-6">Aquí podrás ver los documentos generados por cada cliente.</p>
+
+    <div class="flex items-center gap-4 mb-6">
+      <input
+        type="text"
+        id="input-buscar-cliente"
+        placeholder="Buscar cliente por nombre o correo..."
+        class="flex-grow h-[50px] px-5 text-[15px] border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
+
+
+  <div id="contenedor-clientes" class="h-[75vh] overflow-y-scroll pr-2 flex flex-col gap-4">
+  <template id="template-cliente">
+    <div class="flex items-center justify-between bg-white border border-gray-200 rounded-xl px-6 py-4 shadow-sm transition-all hover:shadow-md hover:bg-gray-100 group">
+      
+      <!-- Información del Cliente -->
+      <div class="flex flex-col">
+        <span class="nombre-cliente font-semibold text-gray-800 text-lg group-hover:text-blue-700 transition-all">
+          Nombre Cliente
+        </span>
+        <span class="correo-cliente text-gray-500 text-sm group-hover:text-gray-600 transition-all">
+          correo@cliente.com
+        </span>
+      </div>
+
+      <!-- Botón Personalizado -->
+      <button class="btn-ver-historial bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold shadow-sm transition-all hover:bg-blue-800 hover:-translate-y-1 hover:shadow-md">
+        Ver envíos
+      </button>
+
+    </div>
+  </template>
+</div>
+
+
+  </div>
+</div>

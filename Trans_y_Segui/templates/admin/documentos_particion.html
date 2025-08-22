@@ -1,0 +1,42 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm">
+    <div class="border-b border-gray-300">
+      <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+        <h1 class="py-2 px-1 border-b-2 border-primary text-primary">Particiones del Envío</h1>
+      </nav>
+    </div>
+  </div>
+
+<div id="historial-wrapper" class="transition-all duration-300 ml-0 pr-6 w-full">
+  <div class="w-full max-w-7xl mx-auto bg-white p-6 pb-8 mb-10 rounded-xl shadow-lg flex flex-col overflow-hidden" style="min-height: calc(100vh - 130px);">
+
+    <!-- Botón Volver -->
+    <div class="mb-4">
+      <button id="btn-volver" class="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+        <span class="material-symbols-rounded mr-1">arrow_back</span>
+        <span>Volver atrás</span>
+      </button>
+    </div>
+
+    <!-- Título -->
+    <h1 class="text-2xl font-bold text-primary mb-4">Lista de Particiones</h1>
+
+    <!-- Tabla de Particiones -->
+    <div class="flex-grow overflow-hidden rounded-xl border border-gray-200 shadow-md bg-white">
+      <table class="min-w-full text-sm text-gray-700" style="border-spacing: 0; border-collapse: collapse;">
+        <thead class="bg-gray-100 text-xs uppercase text-gray-700 tracking-wider shadow-inner">
+          <tr>
+            <th class="px-6 py-4 text-left border-b border-gray-200">ID Partición</th>
+            <th class="px-6 py-4 text-left border-b border-gray-200">Estado</th>
+            <th class="px-6 py-4 text-left border-b border-gray-200">Transportista</th>
+            <th class="px-6 py-4 text-left border-b border-gray-200">Vehículo</th>
+            <th class="px-6 py-4 text-center border-b border-gray-200">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-particiones" class="divide-y divide-gray-100">
+          <!-- Las filas se agregarán aquí dinámicamente -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

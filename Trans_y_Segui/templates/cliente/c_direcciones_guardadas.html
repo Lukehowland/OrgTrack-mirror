@@ -1,0 +1,65 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+  <div class="border-b border-gray-300">
+    <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+      <h1 class="py-2 px-1 border-b-2 border-blue-600 text-blue-600">Direcciones Guardadas</h1>
+    </nav>
+  </div>
+</div>
+
+<!-- Contenedor de notificaciones -->
+<div id="notification-container" class="fixed top-4 right-4 z-50 space-y-4 max-w-xs w-full"></div>
+
+<!-- Modal de confirmación mejorado -->
+<div id="modal-confirmacion" class="fixed inset-0 bg-gray-900 bg-opacity-60 backdrop-blur-sm z-40 flex items-center justify-center hidden transition-opacity duration-300">
+  <div class="bg-white rounded-lg shadow-2xl p-6 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+    <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-50 text-red-500 mb-4">
+        <span class="material-symbols-rounded text-4xl">delete</span>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800">Confirmar eliminación</h3>
+      <p class="text-gray-600 mt-3 mx-4">¿Estás seguro de que quieres eliminar esta dirección? Esta acción no se puede deshacer.</p>
+    </div>
+    <div class="flex justify-center gap-4 mt-6">
+      <button id="btn-cancelar" class="px-5 py-2 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors font-medium flex items-center gap-2">
+        <span class="material-symbols-rounded text-sm">close</span>
+        Cancelar
+      </button>
+      <button id="btn-confirmar" class="px-5 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors font-medium shadow-sm flex items-center gap-2">
+        <span class="material-symbols-rounded text-sm">delete</span>
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="direccion-wrapper" class="transition-all duration-300 ml-[120px] pr-6">
+  <div class="w-full max-w-7xl mx-auto bg-white p-6 pb-8 mb-10 rounded-lg shadow-md max-h-[85vh] flex flex-col overflow-hidden">
+    <h1 class="text-2xl font-bold text-primary mb-6">Direcciones Guardadas</h1>
+
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-lg font-semibold text-gray-800">Lista de direcciones</h2>
+      <button id="btn-nueva-direccion" class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md flex items-center gap-2">
+        <span class="material-symbols-rounded text-sm">add</span>
+        <span>Nueva dirección</span>
+      </button>
+    </div>
+
+    <div id="contenedor-direcciones" class="h-[75vh] overflow-y-auto pr-2 divide-y divide-gray-200">
+      <template id="template-direccion">
+        <div class="flex justify-between items-center py-4 px-2 hover:bg-gray-50 rounded-lg transition-colors duration-200">
+          <span class="text-sm font-medium nombre-direccion">Dirección genérica</span>
+          <div class="flex space-x-3">
+            <button class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm hover:bg-blue-200 transition-all duration-200 flex items-center gap-1">
+              <span class="material-symbols-rounded" style="font-size: 16px;">edit</span>
+              Editar
+            </button>
+            <button class="btn-eliminar bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition-all duration-200 flex items-center gap-1">
+              <span class="material-symbols-rounded" style="font-size: 16px;">delete</span>
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>

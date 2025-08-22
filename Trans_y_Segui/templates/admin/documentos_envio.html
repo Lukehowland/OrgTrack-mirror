@@ -1,0 +1,76 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+    <div class="border-b border-gray-300">
+      <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+        <h1 class="py-2 px-1 border-b-2 border-primary text-primary">Historial de Envíos</h1>
+      </nav>
+    </div>
+</div>
+
+  <div id="historial-wrapper" class="transition-all duration-300 ml-0 pr-6 w-full">
+    <div class="w-full max-w-7xl mx-auto bg-white p-6 pb-8 mb-10 rounded-lg shadow max-h-[85vh] flex flex-col overflow-hidden">
+
+      <div class="flex items-center mb-4">
+        <button id="btn-volver" class="flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+          <span class="material-symbols-rounded mr-1">arrow_back</span>
+          <span>Volver atrás</span>
+        </button>
+      </div>
+
+      <h1 class="text-2xl font-bold text-primary mb-1">Lista de Envíos</h1>
+      <p id="nombre-cliente" class="text-sm text-gray-600 mb-6">Cliente: <span class="font-semibold"></span></p>
+
+      <div class="flex items-center gap-4 mb-6">
+        <input
+          type="text"
+          id="input-buscar-envio"
+          placeholder="Buscar por ID de envío..."
+          class="flex-grow h-[50px] px-5 text-[15px] border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+      </div>
+
+   <div id="contenedor-historial" class="h-[75vh] overflow-y-auto pr-2 space-y-5">
+  <template id="template-envio">
+    <div class="flex gap-4">
+
+      <!-- Card Principal -->
+      <div class="card-envio flex-1 bg-white border border-gray-300 p-5 rounded-2xl cursor-pointer opacity-0 animate-fadeUp transition-all hover:shadow-lg">
+        <div class="flex justify-between items-start mb-3">
+
+          <!-- Información del Envío -->
+          <div class="flex flex-col gap-2 w-full">
+            <!-- ID y Estado -->
+            <div class="flex items-center gap-2">
+              <span class="text-primary font-bold text-base">ID: <span class="id-envio"></span></span>
+              <span class="estado-envio text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-600 shadow-sm"></span>
+            </div>
+
+            <!-- Origen y Destino -->
+            <div class="text-sm text-gray-700 space-y-2">
+              <p><span class="font-semibold text-gray-800">Origen:</span> <span class="origen"></span></p>
+              <p><span class="font-semibold text-gray-800">Destino:</span> <span class="destino"></span></p>
+            </div>
+          </div>
+
+          <!-- Fechas -->
+          <div class="text-xs text-gray-500 text-right flex-shrink-0 w-[150px]">
+            <p><strong>Recogida:</strong> <span class="recogida-fecha"></span></p>
+            <p><strong>Entrega:</strong> <span class="entrega-fecha"></span></p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Card Secundario (PDF) -->
+      <div class="card-pdf flex-shrink-0 bg-white border border-gray-300 rounded-xl cursor-pointer opacity-0 animate-fadeUp transition-all hover:shadow-lg flex flex-col items-center justify-center gap-1 py-2" style="width: 160px; min-height: 120px;">
+        <div class="flex flex-col items-center justify-center text-center w-full">
+          <span class="material-symbols-rounded text-red-600 text-4xl">picture_as_pdf</span>
+          <span class="text-sm font-semibold text-gray-700 break-words px-2">Documento completo</span>
+        </div>
+      </div>
+
+    </div>
+  </template>
+</div>
+
+    </div>
+  </div>

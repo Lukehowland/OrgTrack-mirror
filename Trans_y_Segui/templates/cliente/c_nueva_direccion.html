@@ -1,0 +1,83 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+  <div class="border-b border-gray-300">
+    <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+      <h1 class="py-2 px-1 border-b-2 border-blue-600 text-blue-600">Nueva Direccion</h1>
+    </nav>
+  </div>
+</div>
+
+<!-- NOTIFICACIONES -->
+<div id="notification-container" class="fixed top-4 right-4 z-50 space-y-4 max-w-xs w-full"></div>
+
+<!-- CONTENEDOR DEL FORMULARIO -->
+<div id="formulario-direccion" class="transition-all duration-300 w-full px-4 flex justify-center">
+  <div class="w-full max-w-4xl bg-white p-6 mb-[60px] rounded-[15px] shadow-[4px_4px_4px_rgba(0,0,0,0.25),_-4px_-4px_4px_rgba(0,0,0,0.25)] mt-5 overflow-hidden">
+    <h2 class="text-xl font-semibold mb-2">Seleccionar Origen y Destino en el Mapa</h2>
+    <p class="mb-4 text-gray-700">Haz clic en el mapa para seleccionar el <strong>origen</strong> y luego el <strong>destino</strong>.</p>
+
+    <!-- Estado actual -->
+    <div id="estado-seleccion" class="mb-4 p-3 bg-blue-50 rounded-lg text-blue-700 text-center font-medium">
+      Selecciona el punto de origen en el mapa
+    </div>
+
+    <!-- Mapa -->
+    <div id="map" class="h-[400px] w-full rounded-[15px] mb-6 z-0 overflow-hidden"></div>
+
+    <div class="flex flex-col gap-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-800 mb-1">Nombre del lugar de origen:</label>
+        <input type="text" id="nombreOrigen" placeholder="Ej. Finca Orgánica La Esperanza"
+        class="w-full px-5 py-3 rounded-[15px] shadow-[4px_4px_4px_0px_rgba(0,0,0,0.25)] bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+      </div>
+      
+      <!-- Input oculto para coordenadas de origen -->
+      <input type="text" id="coordenadasOrigen" readonly
+      class="hidden w-full px-5 py-3 rounded-[15px] shadow-[4px_4px_4px_0px_rgba(0,0,0,0.25)] bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+      
+      <div class="mt-2">
+        <label class="block text-sm font-medium text-gray-800 mb-1">Nombre del lugar de destino:</label>
+        <input type="text" id="nombreDestino" placeholder="Ej. Planta Central de Procesamiento"
+        class="w-full px-5 py-3 rounded-[15px] shadow-[4px_4px_4px_0px_rgba(0,0,0,0.25)] bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+      </div>
+      
+      <!-- Input oculto para coordenadas de destino -->
+      <input type="text" id="coordenadasDestino" readonly
+      class="hidden w-full px-5 py-3 rounded-[15px] shadow-[4px_4px_4px_0px_rgba(0,0,0,0.25)] bg-white border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+      
+      <!-- Botón único para mostrar/ocultar coordenadas -->
+      <div class="flex justify-end mt-2">
+        <button id="toggle-coords" class="text-blue-600 text-sm hover:text-blue-800 focus:outline-none flex items-center">
+          <span class="material-symbols-rounded text-sm mr-1">visibility</span>
+          <span class="toggle-text">MOSTRAR COORDENADAS</span>
+        </button>
+      </div>
+
+      <!-- BOTÓN GUARDAR -->
+      <div class="mt-6 flex justify-center">
+        <button id="btn-guardar-direccion"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-[15px] transition duration-300">
+          Guardar Dirección
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="contenedor-exito" class="w-full max-w-4xl mx-auto mt-8 p-6 bg-white rounded-[15px] shadow-lg hidden">
+  <div class="flex flex-col items-center bg-gray-50 p-8 rounded-lg shadow-md">
+    <div class="text-blue-500 text-8xl mb-4">
+      <i class="material-symbols-rounded text-8xl">check_circle</i>
+    </div>
+    <h1 class="text-2xl font-bold text-center">¡Dirección Guardada con Éxito!</h1>
+    <p class="text-gray-600 text-center mb-6">Tu dirección está lista.</p>
+    <div class="w-full bg-white shadow-lg rounded-lg p-4 mb-6">
+      <h2 id="origen-exito" class="text-xl font-semibold text-gray-800">Recogida en <span class="text-blue-600">[Nombre de Origen]</span></h2>
+    </div>
+    <div class="w-full bg-white shadow-lg rounded-lg p-4 mb-6">
+      <h2 id="destino-exito" class="text-xl font-semibold text-gray-800">Entrega en <span class="text-blue-600">[Nombre de Destino]</span></h2>
+    </div>
+    <div class="flex space-x-4">
+      <button id="btn-direcciones-guardadas"  class="bg-blue-500 text-white px-6 py-2 rounded-lg">Volver a direcciones guardadas</button>
+    </div>
+  </div>
+</div>

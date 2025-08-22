@@ -1,0 +1,83 @@
+<div id="ajustable-wrapper" class="fixed top-0 left-[270px] w-[calc(100%-270px)] bg-white z-30 shadow-sm transition-all duration-300">
+  <div class="border-b border-gray-300">
+    <nav class="flex justify-center space-x-8 text-sm font-medium text-gray-500 px-6 py-4">
+      <h1 class="py-2 px-1 border-b-2 border-primary text-primary">Clientes y Envíos</h1>
+    </nav>
+  </div>
+</div>
+
+<div id="clientes-wrapper" class="transition-all duration-300 ml-[120px] pr-6">
+  <div class="w-full max-w-7xl mx-auto bg-white p-8 pb-8 mb-10 rounded-xl shadow-lg max-h-[85vh] flex flex-col overflow-hidden">
+
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Lista de Clientes</h1>
+      <div class="flex items-center text-sm text-gray-500">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <span id="contador-clientes">0 clientes</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 mb-8">
+      <div class="relative flex-grow">
+        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+        <input
+                type="text"
+                id="input-buscar-cliente"
+                placeholder="Buscar cliente por nombre o correo..."
+                class="w-full h-[52px] pl-10 pr-5 text-[15px] border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+        />
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-container" class="mb-6 hidden">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-medium text-gray-700">Cargando clientes...</span>
+        <span class="text-sm text-gray-500">Por favor espera</span>
+      </div>
+      <div class="w-full bg-gray-200 rounded-full h-2.5">
+        <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Lista de clientes -->
+    <div id="contenedor-clientes" class="flex-1 overflow-y-auto pr-2 space-y-2">
+      <!-- Mensaje de estado inicial -->
+      <div id="mensaje-inicial" class="flex flex-col items-center justify-center h-64 text-gray-500">
+        <svg class="w-16 h-16 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+        </svg>
+        <p class="text-lg font-medium">Cargando lista de clientes</p>
+        <p class="text-sm">Un momento por favor...</p>
+      </div>
+
+      <template id="template-cliente">
+        <div class="bg-gray-50 hover:bg-blue-50 rounded-lg p-5 transition-all duration-200 border border-gray-200 hover:border-blue-300 hover:shadow-md group">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                <span class="iniciales-cliente">CL</span>
+              </div>
+              <div>
+                <span class="block text-base font-semibold nombre-cliente text-gray-800 group-hover:text-blue-700 transition-colors">Nombre del cliente</span>
+                <span class="block text-sm correo-cliente text-gray-500">correo@ejemplo.com</span>
+              </div>
+            </div>
+            <div class="flex space-x-3">
+              <button class="btn-nuevo-envio flex items-center bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-5 py-2.5 rounded-lg text-[14px] font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 shadow-sm hover:shadow-md">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+                Nuevo envío
+              </button>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>
