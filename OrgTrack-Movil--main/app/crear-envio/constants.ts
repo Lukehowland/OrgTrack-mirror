@@ -1,5 +1,7 @@
-export const API_BASE = 'https://api-4g7v.onrender.com/api';
-export const RUTA_KEY = '5b3ce3597851110001cf6248dbff311ed4d34185911c2eb9e6c50080';
+import { getBackendApiBase, getOpenRouteServiceApiKey } from '../config/api-config';
+
+export const API_BASE = getBackendApiBase();
+export const RUTA_KEY = getOpenRouteServiceApiKey();
 
 export const tiposCarga = ['Frutas', 'Verduras', 'Granos', 'Lácteos', 'Carnes', 'Pescados', 'Otros'];
 

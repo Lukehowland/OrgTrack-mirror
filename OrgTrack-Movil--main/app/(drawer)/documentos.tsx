@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import tw from 'twrnc';
 import { Ionicons } from '@expo/vector-icons';
 import { DrawerActions, useNavigation } from '@react-navigation/native';
+import { getBackendApiBase } from '../config/api-config';
 
 // Interfaces simplificadas - solo para la lista
 interface EnvioItem {
@@ -86,11 +87,11 @@ const Documentos = () => {
 
       // Intentar múltiples endpoints y diferentes configuraciones
       const endpoints = [
-        'https://api-4g7v.onrender.com/api/envios',
-        'https://api-4g7v.onrender.com/api/envios/mis-envios',
-        'https://api-4g7v.onrender.com/api/envios/completados',
-        'https://api-4g7v.onrender.com/api/envios/cliente',
-        'https://api-4g7v.onrender.com/api/envios/historial'
+        `${getBackendApiBase()}/envios`,
+        `${getBackendApiBase()}/envios/mis-envios`,
+        `${getBackendApiBase()}/envios/completados`,
+        `${getBackendApiBase()}/envios/cliente`,
+        `${getBackendApiBase()}/envios/historial`
       ];
 
       let datosObtenidos = null;

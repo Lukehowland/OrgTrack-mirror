@@ -13,6 +13,7 @@ import { DrawerActions, useFocusEffect, useNavigation } from '@react-navigation/
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import tw from 'twrnc';
+import { getBackendApiBase } from '../config/api-config';
 
 type EnvioCliente = {
   id: number;
@@ -44,7 +45,7 @@ export default function EnvioScreen() {
         return; 
       }
       
-      const res = await fetch('https://api-4g7v.onrender.com/api/envios/mis-envios', {
+      const res = await fetch(`${getBackendApiBase()}/envios/mis-envios`, {
         method: 'GET',
         headers: { 
           Authorization: `Bearer ${token}` 

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'expo-router';
+import { getBackendApiBase } from '../config/api-config';
 import {
   View,
   Text,
@@ -141,7 +142,7 @@ export default function RegisterScreen() {
     if (!isFormValid) return;
     setLoading(true);
     try {
-      const res = await fetch('https://api-4g7v.onrender.com/api/auth/register', {
+      const res = await fetch(`${getBackendApiBase()}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nombre: nombre.trim(), apellido: apellido.trim(), correo: correo.trim(), contrasena }),

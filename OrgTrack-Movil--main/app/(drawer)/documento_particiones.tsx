@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import tw from 'twrnc';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { getBackendApiBase } from '../config/api-config';
 
 interface Particion {
   id_asignacion: number;
@@ -75,7 +76,7 @@ const DocumentoParticiones = () => {
       console.log('🔍 Cargando particiones para envío:', envioId);
 
       const response = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/documento/${envioId}`,
+        `${getBackendApiBase()}/envios/documento/${envioId}`,
         {
           headers: { 
             'Authorization': `Bearer ${token}`,

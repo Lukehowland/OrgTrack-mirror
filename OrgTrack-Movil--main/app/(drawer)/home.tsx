@@ -14,6 +14,7 @@ import { DrawerActions, useFocusEffect, useNavigation } from '@react-navigation/
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import tw from 'twrnc';
+import { getBackendApiBase } from '../config/api-config';
 
 type Envio = {
   id_asignacion: number;
@@ -44,7 +45,7 @@ export default function HomeScreen() {
     try {
       const token = await AsyncStorage.getItem('token');
       if (!token) { setEnvios([]); return; }
-      const res = await fetch('https://api-4g7v.onrender.com/api/envios/mis-envios-transportista', {
+      const res = await fetch(`${getBackendApiBase()}/envios/mis-envios-transportista`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

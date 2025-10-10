@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_BASE, RUTA_KEY } from './constants';
+import { buildGoogleDirectionsUrl } from '../config/api-config';
 
 // Decodifica polyline de Google Maps al array de coordenadas
 function decodePolyline(encoded: string): { latitude: number; longitude: number }[] {
@@ -41,14 +42,12 @@ export async function getUbicaciones() {
 
 export async function getRuta(origen: string, destino: string) {
   try {
-    // Usar Google Maps API directamente
-    const GOOGLE_API_KEY = 'AIzaSyA2Qu981XT7unRjMZmA88OqwyMKQlGJsA8';
-    
     // origen y destino vienen como "lng,lat" - convertir a "lat,lng" para Google
     const [origLng, origLat] = origen.split(',').map(Number);
     const [destLng, destLat] = destino.split(',').map(Number);
     
-    const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${origLat},${origLng}&destination=${destLat},${destLng}&key=${GOOGLE_API_KEY}`;
+    // Usar la función helper para construir la URL
+    const url = buildGoogleDirectionsUrl(`${origLat},${origLng}`, `${destLat},${destLng}`);
     
     console.log('Solicitando ruta de Google Maps:', url);
     

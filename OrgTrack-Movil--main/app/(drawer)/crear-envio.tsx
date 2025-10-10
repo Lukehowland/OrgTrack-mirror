@@ -54,8 +54,10 @@ type FormularioEnvio = {
 const pasos = ['Ubicación', 'Partición', 'Carga', 'Transporte', 'Confirmar'];
 const { width: W } = Dimensions.get('window');
 const CIRCLE_DIAM = 28;
-const API_BASE = 'https://api-4g7v.onrender.com/api';
-const RUTA_KEY = '5b3ce3597851110001cf6248dbff311ed4d34185911c2eb9e6c50080';
+import { getBackendApiBase, getOpenRouteServiceApiKey } from '../config/api-config';
+
+const API_BASE = getBackendApiBase();
+const RUTA_KEY = getOpenRouteServiceApiKey();
 const tiposCarga = ['Frutas', 'Verduras', 'Granos', 'Lácteos'];
 const variedadOptions = [
   'Orgánico certificado',

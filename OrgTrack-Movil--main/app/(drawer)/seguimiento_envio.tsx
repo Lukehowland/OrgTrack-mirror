@@ -17,9 +17,9 @@ import { router } from 'expo-router';
 import MapView, { Marker, Polyline } from 'react-native-maps';
 import tw from 'twrnc';
 import { useFocusEffect } from '@react-navigation/native';
+import { getGoogleMapsApiKey, getBackendApiBase } from '../config/api-config';
 
 const { width } = Dimensions.get('window');
-const GOOGLE_MAPS_API_KEY = 'AIzaSyA2Qu981XT7unRjMZmA88OqwyMKQlGJsA8';
 
 type Transportista = {
   nombre?: string;
@@ -188,7 +188,7 @@ export default function SeguimientoEnvio() {
     try {
       setCargandoRutas(prev => ({ ...prev, [particionIndex]: true }));
       
-      const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${origen[0]},${origen[1]}&destination=${destino[0]},${destino[1]}&key=${GOOGLE_MAPS_API_KEY}`;
+      const url = `https://maps.googleapis.com/maps/api/directions/json?origin=${origen[0]},${origen[1]}&destination=${destino[0]},${destino[1]}&key=${getGoogleMapsApiKey()}`;
       
       const response = await fetch(url);
       const data = await response.json();
@@ -270,7 +270,7 @@ export default function SeguimientoEnvio() {
         return;
       }
 
-      const res = await fetch(`https://api-4g7v.onrender.com/api/envios/${idEnvio}`, {
+      const res = await fetch(`${getBackendApiBase()}/envios/${idEnvio}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'expo-router';
+import { getBackendApiBase } from '../config/api-config';
 import {
   View,
   Text,
@@ -66,7 +67,7 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      const res = await fetch('https://api-4g7v.onrender.com/api/auth/login', {
+      const res = await fetch(`${getBackendApiBase()}/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo: email.trim(), contrasena: password.trim() }),

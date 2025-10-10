@@ -22,6 +22,7 @@ import { useNavigation, DrawerActions, useFocusEffect } from '@react-navigation/
 import { router, useLocalSearchParams } from 'expo-router';
 import tw from 'twrnc';
 import { SafeAreaView } from 'react-native-safe-area-context'; 
+import { getGoogleMapsApiKey, buildOpenRouteServiceReverseGeocodingUrl, getBackendApiBase } from '../config/api-config'; 
 
 
 // Decodifica polyline al array de coordenadas
@@ -104,7 +105,7 @@ export default function UbicacionesGuardadasScreen() {
 
   // Guarda API key
   useEffect(() => {
-    AsyncStorage.setItem('google_maps_api_key', 'AIzaSyA2Qu981XT7unRjMZmA88OqwyMKQlGJsA8');
+    AsyncStorage.setItem('google_maps_api_key', getGoogleMapsApiKey());
   }, []);
 
   // Detectar si estamos en modo edición por URL
@@ -163,7 +164,7 @@ export default function UbicacionesGuardadasScreen() {
     setLoading(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await fetch('https://api-4g7v.onrender.com/api/ubicaciones/', { headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(`${getBackendApiBase()}/ubicaciones/`, { headers: { Authorization: `Bearer ${token}` } });
       const data = await res.json(); 
       setUbicaciones(data || []);
     } catch (error) { 
@@ -188,7 +189,7 @@ export default function UbicacionesGuardadasScreen() {
     setLoading(true);
     try {
       const token = await AsyncStorage.getItem('token');
-      const res = await fetch(`https://api-4g7v.onrender.com/api/ubicaciones/${id}`, { 
+      const res = await fetch(`${getBackendApiBase()}/ubicaciones/${id}`, { 
         headers: { Authorization: `Bearer ${token}` } 
       });
       
@@ -337,7 +338,7 @@ export default function UbicacionesGuardadasScreen() {
           rutaGeoJSON: { type: 'LineString', coordinates: geoCoords } 
         };
         
-        await fetch('https://api-4g7v.onrender.com/api/ubicaciones/', { 
+        await fetch(`${getBackendApiBase()}/ubicaciones/`, { 
           method: 'POST', 
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, 
           body: JSON.stringify(body) 
@@ -386,7 +387,7 @@ export default function UbicacionesGuardadasScreen() {
         rutaGeoJSON: { type: 'LineString', coordinates: geoCoords }
       };
       
-      const res = await fetch(`https://api-4g7v.onrender.com/api/ubicaciones/${currentId}`, { 
+      const res = await fetch(`${getBackendApiBase()}/ubicaciones/${currentId}`, { 
         method: 'PUT', 
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, 
         body: JSON.stringify(body) 
@@ -427,7 +428,7 @@ export default function UbicacionesGuardadasScreen() {
             try {
               setLoading(true);
               const token = await AsyncStorage.getItem('token');
-              const res = await fetch(`https://api-4g7v.onrender.com/api/ubicaciones/${locationId}`, { 
+              const res = await fetch(`${getBackendApiBase()}/ubicaciones/${locationId}`, { 
                 method: 'DELETE', 
                 headers: { Authorization: `Bearer ${token}` } 
               });
@@ -486,8 +487,7 @@ export default function UbicacionesGuardadasScreen() {
   // Función para obtener el nombre del lugar a partir de lat/lng usando OpenRouteService
   const reverseGeocode = async (lat: number, lng: number): Promise<string> => {
     try {
-      const apiKey = '5b3ce3597851110001cf6248dbff311ed4d34185911c2eb9e6c50080';
-      const url = `https://api.openrouteservice.org/geocode/reverse?api_key=${apiKey}&point.lat=${lat}&point.lon=${lng}&size=1`;
+      const url = buildOpenRouteServiceReverseGeocodingUrl(lat, lng);
       const res = await fetch(url);
       const json = await res.json();
       console.log('Respuesta completa de reverseGeocodeORS:', json);

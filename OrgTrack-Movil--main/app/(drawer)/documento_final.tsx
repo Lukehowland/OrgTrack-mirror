@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import tw from 'twrnc';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { getBackendApiBase } from '../config/api-config';
 import * as Print from 'expo-print';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -83,7 +84,7 @@ const DocumentoFinal = () => {
       console.log('📄 Cargando documento para asignación:', asignacionId);
 
       const response = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/documento-particion/${asignacionId}`,
+        `${getBackendApiBase()}/envios/documento-particion/${asignacionId}`,
         {
           headers: { 
             'Authorization': `Bearer ${token}`,
@@ -172,7 +173,7 @@ const DocumentoFinal = () => {
 
       // Renombrar el archivo
       const fileName = `documento_cliente_${documentoData.particion.id_asignacion}.pdf`;
-      const newUri = FileSystem.documentDirectory + fileName;
+      const newUri = `./${fileName}`;
       await FileSystem.moveAsync({
         from: uri,
         to: newUri,

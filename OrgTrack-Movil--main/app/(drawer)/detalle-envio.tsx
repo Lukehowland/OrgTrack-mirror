@@ -27,6 +27,7 @@ import { Ionicons, Feather } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MotiView, AnimatePresence } from 'moti';
 import tw from 'twrnc';
+import { getBackendApiBase } from '../config/api-config';
 import SignatureCanvas from 'react-native-signature-canvas';
 import { FontAwesome5 } from '@expo/vector-icons';
 
@@ -127,7 +128,7 @@ export default function DetalleEnvioView() {
     try{
       const token = await AsyncStorage.getItem('token');
       const res   = await fetch(
-        'https://api-4g7v.onrender.com/api/envios/mis-envios-transportista',
+        `${getBackendApiBase()}/envios/mis-envios-transportista`,
         {headers:{Authorization:`Bearer ${token}`}}
       );
       const data  = await res.json();
@@ -190,7 +191,7 @@ export default function DetalleEnvioView() {
     try {
       const token = await AsyncStorage.getItem('token');
       const res   = await fetch(
-        `https://api-4g7v.onrender.com/api/qr/${id_asignacion}`,
+        `${getBackendApiBase()}/qr/${id_asignacion}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const json  = await res.json();
@@ -247,7 +248,7 @@ export default function DetalleEnvioView() {
     try {
       const token = await AsyncStorage.getItem('token');
       const res = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/firma-transportista/${id_asignacion}`,
+        `${getBackendApiBase()}/envios/firma-transportista/${id_asignacion}`,
         {
           method: 'POST',
           headers: {
@@ -302,7 +303,7 @@ const startPollingFirma = () => {
     try {
       const token = await AsyncStorage.getItem('token');
       const res   = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/validar-firma/${id_asignacion}`,
+        `${getBackendApiBase()}/envios/validar-firma/${id_asignacion}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -341,7 +342,7 @@ const startPollingFirma = () => {
         try {
           const token = await AsyncStorage.getItem('token');
           const res   = await fetch(
-            `https://api-4g7v.onrender.com/api/envios/validar-firma/${id_asignacion}`,
+            `${getBackendApiBase()}/envios/validar-firma/${id_asignacion}`,
             { headers: { Authorization: `Bearer ${token}` } }
           );
 
@@ -371,7 +372,7 @@ const startPollingFirma = () => {
     try {
       const token = await AsyncStorage.getItem('token');
       const res = await fetch(
-        `https://api-4g7v.onrender.com/api/qr/${id_asignacion}`,
+        `${getBackendApiBase()}/qr/${id_asignacion}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const json = await res.json();
@@ -401,14 +402,14 @@ const startPollingFirma = () => {
       const clean = Object.fromEntries(Object.entries(conditions).map(([k,v])=>[k,!!v]));
 
       const resChk = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/${id_asignacion}/checklist-condiciones`,
+        `${getBackendApiBase()}/envios/${id_asignacion}/checklist-condiciones`,
         {method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},
          body:JSON.stringify({...clean,observaciones})});
       await logFetch('checklist-cond',resChk);
       if(!resChk.ok) throw new Error('Error checklist condiciones');
 
       const resStart = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/iniciar/${id_asignacion}`,
+        `${getBackendApiBase()}/envios/iniciar/${id_asignacion}`,
         {method:'PUT',headers:{Authorization:`Bearer ${token}`}}
       );
       await logFetch('iniciar',resStart);
@@ -480,7 +481,7 @@ const startPollingFirma = () => {
       );
 
       const resInc = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/${id_asignacion}/checklist-incidentes`,
+        `${getBackendApiBase()}/envios/${id_asignacion}/checklist-incidentes`,
         {
           method: 'POST',
           headers: {
@@ -511,7 +512,7 @@ const startPollingFirma = () => {
 
       /* 2️⃣  Finalizar envío */
       const resFin = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/finalizar/${id_asignacion}`,
+        `${getBackendApiBase()}/envios/finalizar/${id_asignacion}`,
         {
           method: 'PUT',
           headers: { Authorization: `Bearer ${token}` },
@@ -635,7 +636,7 @@ const startPollingFirma = () => {
     try {
       const token = await AsyncStorage.getItem('token');
       const res = await fetch(
-        `https://api-4g7v.onrender.com/api/envios/firma-transportista/${id_asignacion}`,
+        `${getBackendApiBase()}/envios/firma-transportista/${id_asignacion}`,
         { 
           headers: { 
             'Authorization': `Bearer ${token}`,
