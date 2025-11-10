@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: orgtrack-api
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      MSSQL_HOST: sqlserver
+      MSSQL_PORT: 1433
+      MSSQL_USER: sa
+      MSSQL_PASSWORD: Password123!
+      MSSQL_DATABASE: OrgTrackDB
+      MONGO_HOST: mongodb
+      MONGO_PORT: 27017
+      MONGO_USER: mongoadmin
+      MONGO_PASSWORD: MongoPassword123!
+      MONGO_DATABASE: orgtrack
+      JWT_SECRET: OrgTrackSuperSecreta2025
+    ports:
+      - "3000:3000"
+    depends_on:
+      - sqlserver
+      - mongodb
+    networks:
+      - orgtrack-network
+    restart: unless-stopped
+
+  sqlserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.sqlserver
+    container_name: orgtrack-sqlserver
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: Password123!
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+      - ./sql-init:/scripts
+      - ./sql-init/setup.sh:/setup.sh
+    command: /bin/bash -c "/opt/mssql/bin/sqlservr & /setup.sh & wait"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Password123!", "-Q", "SELECT 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 30
+      start_period: 120s
+    networks:
+      - orgtrack-network
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:7.0
+    container_name: orgtrack-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: MongoPassword123!
+      MONGO_INITDB_DATABASE: orgtrack
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks:
+      - orgtrack-network
+    restart: unless-stopped
+
+volumes:
+  sqlserver-data:
+    driver: local
+  mongodb-data:
+    driver: local
+  mongodb-config:
+    driver: local
+
+networks:
+  orgtrack-network:
+    driver: bridge
+    name: orgtrack-network
