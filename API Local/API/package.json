@@ -20,5 +20,9 @@
     "mongoose": "^8.13.1",
     "mssql": "^11.0.1",
     "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4"
   }
 }
