@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/mssql/server:2022-latest
+
+# Copiar scripts de inicialización
+COPY sql-init/01-init.sql /scripts/01-init.sql
+COPY sql-init/setup.sh /setup.sh
+
+ENV ACCEPT_EULA=Y
+ENV MSSQL_SA_PASSWORD=Password123!
+ENV MSSQL_PID=Developer
+
+EXPOSE 1433

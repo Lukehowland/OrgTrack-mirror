@@ -1,10 +1,14 @@
 const sql = require('mssql');
 
+// Cargar variables de entorno
+require('dotenv').config();
+
 const config = {
-  user: 'Mau',
-  password: '12345',
-  server: 'DESKTOP-OJG1OA2\\SQLEXPRESS',
-  database: 'prueba_proyect',
+  user: process.env.MSSQL_USER,
+  password: process.env.MSSQL_PASSWORD,
+  server: process.env.MSSQL_HOST,
+  database: process.env.MSSQL_DATABASE,
+  port: parseInt(process.env.MSSQL_PORT),
   options: {
     encrypt: false,
     trustServerCertificate: true
@@ -14,7 +18,7 @@ const config = {
 const poolPromise = new sql.ConnectionPool(config)
   .connect()
   .then(pool => {
-    console.log('Conectado a SQL Server'); 
+    console.log('Conectado a SQL Server');
     return pool;
   })
   .catch(err => {
