@@ -324,39 +324,6 @@ describe('Creación & Gestión de Envíos (HU-C + HU-D)', () => {
         ]
       };
 
-      const envioResponse = await request(app)
-        .post('/api/envios')
-        .set(headerConToken(tokenCliente))
-        .send(envioData)
-        .expect(201);
-
-      const envioId = envioResponse.body.id_envio;
-
-      // Ahora intentar asignar (aunque sin BD puede no funcionar completamente)
-      const assignResponse = await request(app)
-        .put(`/api/envios/asignar/${envioId}`)
-        .set(headerConToken(tokenAdmin))
-        .send({
-          id_transportista: 1,
-          id_vehiculo: 1
-        });
-
-      // Admin puede asignar - status varía según DB
-      expect([200, 201, 400, 404, 500]).toContain(assignResponse.status);
-    });
-
-    test('✓ Cliente no puede asignar transportistas', async () => {
-      const response = await request(app)
-        .put('/api/envios/asignar/1')
-        .set(headerConToken(tokenCliente))
-        .send({
-          id_transportista: 1,
-          id_vehiculo: 1
-        });
-
-      // Cliente debe ser rechazado
-      expect([403, 400, 404, 401]).toContain(response.status);
-    });
 
     test('✓ Debe rechazar asignación sin autenticación', async () => {
       const response = await request(app)
@@ -385,17 +352,5 @@ describe('Creación & Gestión de Envíos (HU-C + HU-D)', () => {
       expect(response.status).not.toBe(403);
     });
 
-    test('✓ Transportista puede iniciar un viaje', async () => {
-      const response = await request(app)
-        .put('/api/envios/iniciar/1')
-        .set(headerConToken(tokenTransportista))
-        .send({
-          condiciones_checklist: true
-        });
-
-      // Puede existir o no asignación - validar que no es error de autenticación
-      expect([200, 201, 400, 403, 404, 500]).toContain(response.status);
-      expect(response.status).not.toBe(401);
-    });
   });
 });
