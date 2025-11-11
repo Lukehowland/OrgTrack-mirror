@@ -299,32 +299,6 @@ describe('Creación & Gestión de Envíos (HU-C + HU-D)', () => {
 
   // ========== HU-D2: Asignar Transportista y Vehículo ==========
   describe('HU-D2: Admin - Asignar Transportista y Vehículo', () => {
-    test('✓ Admin puede asignar transportista a un envío', async () => {
-      // Primero crear un envío
-      const envioData = {
-        id_ubicacion_mongo: '507f1f77bcf86cd799439014',
-        particiones: [
-          {
-            cargas: [
-              {
-                tipo: 'Paquete',
-                variedad: 'Test',
-                cantidad: 1,
-                empaquetado: 'Caja',
-                peso: 5.0
-              }
-            ],
-            recogidaEntrega: {
-              fecha_recogida: '2025-12-22',
-              hora_recogida: '09:00:00',
-              hora_entrega: '17:00:00'
-            },
-            id_tipo_transporte: 1
-          }
-        ]
-      };
-
-
     test('✓ Debe rechazar asignación sin autenticación', async () => {
       const response = await request(app)
         .put('/api/envios/asignar/1')
