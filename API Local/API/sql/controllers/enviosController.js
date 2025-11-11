@@ -2,7 +2,7 @@ const { sql, poolPromise } = require('../../config/sqlserver');
 const Direccion = require('../../mongo/models/ubicacion');
 const FirmaEnvio = require('../../mongo/models/firmaEnvio');
 const FirmaTransportista = require('../../mongo/models/firmaTransportista');
-const QrToken = require('../../mongo/models/qrToken');  
+const QrToken = require('../../mongo/models/qrToken');
 const { v4: uuidv4 } = require('uuid');  // para generar tokens únicos
 const qrcode = require('qrcode');  // para generar las imágenes QR
 require('dotenv').config();

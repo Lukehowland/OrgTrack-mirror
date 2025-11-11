@@ -32,14 +32,12 @@ describe('Autenticación & Autorización (HU-A)', () => {
       const response = await request(app)
         .post('/api/auth/register')
         .send(nuevoCliente)
+        .expect(201)
         .expect('Content-Type', /json/);
 
-      // Puede retornar 201 (éxito) o 500 (error DB)
-      expect([201, 500]).toContain(response.status);
-      if (response.status === 201) {
-        expect(response.body).toHaveProperty('mensaje');
-        expect(response.body.mensaje).toContain('registrado');
-      }
+      // Validar respuesta exitosa
+      expect(response.body).toHaveProperty('mensaje');
+      expect(response.body.mensaje).toContain('registrado');
     });
 
     test('✓ Debe rechazar registro con campos faltantes', async () => {
@@ -52,7 +50,8 @@ describe('Autenticación & Autorización (HU-A)', () => {
       const response = await request(app)
         .post('/api/auth/register')
         .send(clienteIncompleto)
-        .expect(400);
+        .expect(400)
+        .expect('Content-Type', /json/);
 
       expect(response.body).toHaveProperty('error');
       expect(response.body.error).toContain('obligatorios');
@@ -67,29 +66,30 @@ describe('Autenticación & Autorización (HU-A)', () => {
         contrasena: 'Contraseña123!'
       };
 
-      // Primer registro - puede retornar 201 o 500
+      // Primer registro - debe ser exitoso
       const resp1 = await request(app)
         .post('/api/auth/register')
-        .send(cliente);
+        .send(cliente)
+        .expect(201);
 
-      expect([201, 500]).toContain(resp1.status);
+      expect(resp1.body).toHaveProperty('mensaje');
 
-      // Segundo registro con mismo correo - debe fallar con 409 o 400
+      // Segundo registro con mismo correo - debe fallar
       const response = await request(app)
         .post('/api/auth/register')
-        .send(cliente);
+        .send(cliente)
+        .expect(409)
+        .expect('Content-Type', /json/);
 
-      expect([409, 400, 500]).toContain(response.status);
-      if (response.status === 409) {
-        expect(response.body).toHaveProperty('error');
-        expect(response.body.error).toContain('ya está registrado');
-      }
+      expect(response.body).toHaveProperty('error');
+      expect(response.body.error).toContain('ya está registrado');
     });
   });
 
   // ========== HU-A2: Login ==========
   describe('HU-A2: Login - Iniciar Sesión', () => {
     let correoValido;
+    let contrasenaValida = 'TestPassword123!';
 
     beforeAll(async () => {
       // Crear usuario para login
@@ -100,8 +100,9 @@ describe('Autenticación & Autorización (HU-A)', () => {
           nombre: 'Test',
           apellido: 'User',
           correo: correoValido,
-          contrasena: 'TestPassword123!'
-        });
+          contrasena: contrasenaValida
+        })
+        .expect(201);
     });
 
     test('✓ Debe hacer login correctamente con credenciales válidas', async () => {
@@ -109,19 +110,22 @@ describe('Autenticación & Autorización (HU-A)', () => {
         .post('/api/auth/login')
         .send({
           correo: correoValido,
-          contrasena: 'TestPassword123!'
-        });
+          contrasena: contrasenaValida
+        })
+        .expect(200)
+        .expect('Content-Type', /json/);
 
-      // Puede retornar 200 (éxito) o 500 (error DB)
-      expect([200, 500]).toContain(response.status);
-      if (response.status === 200) {
-        expect(response.body).toHaveProperty('token');
-        expect(response.body).toHaveProperty('usuario');
-        expect(response.body.usuario).toHaveProperty('id');
-        expect(response.body.usuario).toHaveProperty('rol');
-        expect(response.body.usuario.rol).toBe('cliente');
-        expect(response.body.token).toBeTruthy();
-      }
+      // Validar estructura de respuesta
+      expect(response.body).toHaveProperty('token');
+      expect(typeof response.body.token).toBe('string');
+      expect(response.body.token.length).toBeGreaterThan(0);
+
+      expect(response.body).toHaveProperty('usuario');
+      expect(response.body.usuario).toHaveProperty('id');
+      expect(typeof response.body.usuario.id).toBe('number');
+      expect(response.body.usuario).toHaveProperty('nombre');
+      expect(response.body.usuario).toHaveProperty('rol');
+      expect(response.body.usuario.rol).toBe('cliente');
     });
 
     test('✓ Debe rechazar login con contraseña incorrecta', async () => {
@@ -130,14 +134,12 @@ describe('Autenticación & Autorización (HU-A)', () => {
         .send({
           correo: correoValido,
           contrasena: 'ContraseñaIncorrecta123!'
-        });
+        })
+        .expect(401)
+        .expect('Content-Type', /json/);
 
-      // Puede retornar 401 (contraseña incorrecta) o 500 (error DB)
-      expect([401, 500]).toContain(response.status);
-      if (response.status === 401) {
-        expect(response.body).toHaveProperty('error');
-        expect(response.body.error).toContain('inválidas');
-      }
+      expect(response.body).toHaveProperty('error');
+      expect(response.body.error).toContain('inválidas');
     });
 
     test('✓ Debe rechazar login con correo inexistente', async () => {
@@ -146,14 +148,12 @@ describe('Autenticación & Autorización (HU-A)', () => {
         .send({
           correo: 'noexiste@test.com',
           contrasena: 'Contraseña123!'
-        });
+        })
+        .expect(401)
+        .expect('Content-Type', /json/);
 
-      // Puede retornar 401 (usuario no existe) o 500 (error DB)
-      expect([401, 500]).toContain(response.status);
-      if (response.status === 401) {
-        expect(response.body).toHaveProperty('error');
-        expect(response.body.error).toContain('inválidas');
-      }
+      expect(response.body).toHaveProperty('error');
+      expect(response.body.error).toContain('inválidas');
     });
   });
 
@@ -162,32 +162,34 @@ describe('Autenticación & Autorización (HU-A)', () => {
     test('✓ Debe rechazar request sin token', async () => {
       const response = await request(app)
         .get('/api/envios/mis-envios')
-        .expect(401);
+        .expect(401)
+        .expect('Content-Type', /json/);
 
       expect(response.body).toHaveProperty('error');
-      expect(response.body.error).toContain('Token');
+      expect(response.body.error.toUpperCase()).toContain('TOKEN');
     });
 
     test('✓ Debe rechazar token inválido', async () => {
       const response = await request(app)
         .get('/api/envios/mis-envios')
         .set('Authorization', 'Bearer tokenInvalido123')
-        .expect(403);
+        .expect(403)
+        .expect('Content-Type', /json/);
 
       expect(response.body).toHaveProperty('error');
-      expect(response.body.error).toContain('inválido');
+      expect(response.body.error.toLowerCase()).toContain('inválido');
     });
 
     test('✓ Debe aceptar token válido', async () => {
       const token = generarTokenTest({ id: 1, rol: 'cliente' });
       const response = await request(app)
         .get('/api/envios/mis-envios')
-        .set(headerConToken(token));
+        .set(headerConToken(token))
+        .expect(200)
+        .expect('Content-Type', /json/);
 
-      // No debe ser 401 ni 403
-      expect([200, 400, 404, 500]).toContain(response.status);
-      expect(response.status).not.toBe(401);
-      expect(response.status).not.toBe(403);
+      // El token válido debe retornar 200 con array de envíos
+      expect(Array.isArray(response.body)).toBe(true);
     });
   });
 
@@ -198,11 +200,12 @@ describe('Autenticación & Autorización (HU-A)', () => {
 
       const response = await request(app)
         .get('/api/envios')
-        .set(headerConToken(tokenCliente));
+        .set(headerConToken(tokenCliente))
+        .expect(403)
+        .expect('Content-Type', /json/);
 
-      expect(response.status).toBe(403);
       expect(response.body).toHaveProperty('error');
-      expect(response.body.error).toContain('admin');
+      expect(response.body.error.toLowerCase()).toContain('admin');
     });
 
     test('✓ Admin puede acceder a endpoints solo admin', async () => {
@@ -210,10 +213,12 @@ describe('Autenticación & Autorización (HU-A)', () => {
 
       const response = await request(app)
         .get('/api/envios')
-        .set(headerConToken(tokenAdmin));
+        .set(headerConToken(tokenAdmin))
+        .expect(200)
+        .expect('Content-Type', /json/);
 
-      // No debe ser 403 de acceso denegado (puede ser 404 o 200 según lógica)
-      expect(response.status).not.toBe(403);
+      // Admin debe acceder y recibir array de envíos (aunque vacío)
+      expect(Array.isArray(response.body)).toBe(true);
     });
 
     test('✓ Transportista no puede crear envíos', async () => {
@@ -227,8 +232,9 @@ describe('Autenticación & Autorización (HU-A)', () => {
           particiones: []
         });
 
-      // Transportista no debería poder crear envíos
-      expect([403, 400, 500]).toContain(response.status);
+      // Transportista no puede crear envíos - debe retornar 403 o 400 (por falta de datos)
+      expect([403, 400]).toContain(response.status);
+      expect(response.body).toHaveProperty('error');
     });
   });
 });
