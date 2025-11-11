@@ -6,6 +6,7 @@
 module.exports = {
   testEnvironment: 'node',
   testMatch: ['**/tests/**/*.test.js'],
+  setupFiles: ['<rootDir>/tests/setup/jest.setup.js'],
   testTimeout: 10000,
   verbose: true,
   forceExit: true,

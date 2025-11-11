@@ -18,4 +18,8 @@ echo "Creando base de datos..."
 echo "Ejecutando script de esquema..."
 /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Password123! -d OrgTrackDB -i /scripts/01-init.sql
 
+# Ejecutar script de datos de prueba
+echo "Ejecutando script de datos de prueba..."
+/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Password123! -d OrgTrackDB -i /scripts/init-test-data.sql
+
 echo "Inicialización completada!"
