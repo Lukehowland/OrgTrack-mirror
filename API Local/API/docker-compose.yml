@@ -1,89 +1,152 @@
+# =============================================================================
+# ORGTRACK SYSTEM - DOCKER COMPOSE (DEVELOPMENT)
+# =============================================================================
+# Configuración idéntica a Helpdesk para Google Cloud Load Balancer
+# Puerto 8000, healthchecks en todos los servicios, Nginx como proxy
+# =============================================================================
+
 version: '3.8'
 
 services:
-  api:
-    build: .
-    container_name: orgtrack-api
-    environment:
-      NODE_ENV: development
-      PORT: 3000
-      MSSQL_HOST: sqlserver
-      MSSQL_PORT: 1433
-      MSSQL_USER: sa
-      MSSQL_PASSWORD: Password123!
-      MSSQL_DATABASE: OrgTrackDB
-      MONGO_HOST: mongodb
-      MONGO_PORT: 27017
-      MONGO_USER: mongoadmin
-      MONGO_PASSWORD: MongoPassword123!
-      MONGO_DATABASE: orgtrack
-      JWT_SECRET: OrgTrackSuperSecreta2025
-    ports:
-      - "3000:3000"
-    depends_on:
-      - sqlserver
-      - mongodb
-    networks:
-      - orgtrack-network
-    restart: unless-stopped
+    # ---------------------------------------------------------------------------
+    # Node.js API Application
+    # ---------------------------------------------------------------------------
+    api:
+        build:
+            context: .
+            dockerfile: docker/api/Dockerfile
+        container_name: orgtrack-api
+        restart: unless-stopped
+        working_dir: /app
+        volumes:
+            - .:/app
+            - /app/node_modules
+        environment:
+            NODE_ENV: ${NODE_ENV:-development}
+            PORT: ${PORT:-3000}
+            MSSQL_HOST: sqlserver
+            MSSQL_PORT: 1433
+            MSSQL_USER: ${MSSQL_USER:-sa}
+            MSSQL_PASSWORD: ${MSSQL_PASSWORD:-Password123!}
+            MSSQL_DATABASE: ${MSSQL_DATABASE:-OrgTrackDB}
+            MONGO_HOST: mongodb
+            MONGO_PORT: 27017
+            MONGO_USER: ${MONGO_USER:-mongoadmin}
+            MONGO_PASSWORD: ${MONGO_PASSWORD:-MongoPassword123!}
+            MONGO_DATABASE: ${MONGO_DATABASE:-orgtrack}
+            JWT_SECRET: ${JWT_SECRET:-OrgTrackSuperSecreta2025}
+        depends_on:
+            sqlserver:
+                condition: service_healthy
+            mongodb:
+                condition: service_healthy
+        networks:
+            - orgtrack-network
+        # CRITICAL: Healthcheck para verificar que la API responde
+        healthcheck:
+            test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
+        # NO exponemos puerto 3000 al host - solo interno para nginx
 
-  sqlserver:
-    build:
-      context: .
-      dockerfile: Dockerfile.sqlserver
-    container_name: orgtrack-sqlserver
-    environment:
-      ACCEPT_EULA: Y
-      MSSQL_SA_PASSWORD: Password123!
-      MSSQL_PID: Developer
-    ports:
-      - "1433:1433"
-    volumes:
-      - sqlserver-data:/var/opt/mssql
-      - ./sql-init:/scripts
-      - ./sql-init/setup.sh:/setup.sh
-    command: /bin/bash -c "/opt/mssql/bin/sqlservr & /setup.sh & wait"
-    healthcheck:
-      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Password123!", "-Q", "SELECT 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 30
-      start_period: 120s
-    networks:
-      - orgtrack-network
-    restart: unless-stopped
+    # ---------------------------------------------------------------------------
+    # Nginx Web Server (PUERTO 8000 - CRÍTICO)
+    # ---------------------------------------------------------------------------
+    nginx:
+        image: nginx:alpine
+        container_name: orgtrack-nginx
+        restart: unless-stopped
+        ports:
+            - "8000:80"  # PUERTO CRÍTICO PARA GOOGLE CLOUD LOAD BALANCER
+        volumes:
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+            - ../../Trans_y_Segui:/var/www/frontend:ro  # FRONTEND WEB (solo lectura)
+        depends_on:
+            api:
+                condition: service_healthy
+        networks:
+            - orgtrack-network
+        # CRITICAL: Healthcheck para Nginx
+        healthcheck:
+            test: ["CMD-SHELL", "test -f /var/run/nginx.pid"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 10s
 
-  mongodb:
-    image: mongo:7.0
-    container_name: orgtrack-mongodb
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: mongoadmin
-      MONGO_INITDB_ROOT_PASSWORD: MongoPassword123!
-      MONGO_INITDB_DATABASE: orgtrack
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongodb-data:/data/db
-      - mongodb-config:/data/configdb
-    healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 5s
-      timeout: 3s
-      retries: 3
-      start_period: 10s
-    networks:
-      - orgtrack-network
-    restart: unless-stopped
+    # ---------------------------------------------------------------------------
+    # SQL Server Database
+    # ---------------------------------------------------------------------------
+    sqlserver:
+        build:
+            context: .
+            dockerfile: Dockerfile.sqlserver
+        container_name: orgtrack-sqlserver
+        restart: unless-stopped
+        environment:
+            ACCEPT_EULA: Y
+            MSSQL_SA_PASSWORD: ${MSSQL_PASSWORD:-Password123!}
+            MSSQL_PID: Developer
+        ports:
+            - "1433:1433"
+        volumes:
+            - sqlserver-data:/var/opt/mssql
+            - ./sql-init:/scripts
+            - ./sql-init/setup.sh:/setup.sh
+        command: /bin/bash -c "/opt/mssql/bin/sqlservr & /setup.sh & wait"
+        networks:
+            - orgtrack-network
+        # CRITICAL: Healthcheck para SQL Server
+        healthcheck:
+            test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "${MSSQL_PASSWORD:-Password123!}", "-Q", "SELECT 1", "-C"]
+            interval: 30s
+            timeout: 10s
+            retries: 30
+            start_period: 120s
 
-volumes:
-  sqlserver-data:
-    driver: local
-  mongodb-data:
-    driver: local
-  mongodb-config:
-    driver: local
+    # ---------------------------------------------------------------------------
+    # MongoDB Database
+    # ---------------------------------------------------------------------------
+    mongodb:
+        image: mongo:7.0
+        container_name: orgtrack-mongodb
+        restart: unless-stopped
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-mongoadmin}
+            MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-MongoPassword123!}
+            MONGO_INITDB_DATABASE: ${MONGO_DATABASE:-orgtrack}
+        ports:
+            - "27017:27017"
+        volumes:
+            - mongodb-data:/data/db
+            - mongodb-config:/data/configdb
+        networks:
+            - orgtrack-network
+        # CRITICAL: Healthcheck para MongoDB
+        healthcheck:
+            test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
 
+# =============================================================================
+# NETWORKS
+# =============================================================================
 networks:
-  orgtrack-network:
-    driver: bridge
-    name: orgtrack-network
+    orgtrack-network:
+        driver: bridge
+        name: orgtrack-network
+
+# =============================================================================
+# VOLUMES (Persistent Data)
+# =============================================================================
+volumes:
+    sqlserver-data:
+        driver: local
+    mongodb-data:
+        driver: local
+    mongodb-config:
+        driver: local

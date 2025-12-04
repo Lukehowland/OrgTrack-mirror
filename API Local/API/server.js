@@ -59,6 +59,52 @@ app.get('/api/test-sql', async (req, res) => {
   }
 });
 
+// Health check endpoint - CRITICAL para Docker healthcheck y Google Cloud Load Balancer
+app.get('/api/health', async (req, res) => {
+  try {
+    const healthStatus = {
+      status: 'ok',
+      timestamp: new Date().toISOString(),
+      service: 'OrgTrack API',
+      checks: {}
+    };
+
+    // Check SQL Server connection
+    try {
+      const pool = await poolPromise;
+      await pool.request().query('SELECT 1');
+      healthStatus.checks.sqlserver = 'connected';
+    } catch (err) {
+      healthStatus.checks.sqlserver = 'disconnected';
+      healthStatus.status = 'degraded';
+    }
+
+    // Check MongoDB connection
+    try {
+      const mongoose = require('mongoose');
+      if (mongoose.connection.readyState === 1) {
+        healthStatus.checks.mongodb = 'connected';
+      } else {
+        healthStatus.checks.mongodb = 'disconnected';
+        healthStatus.status = 'degraded';
+      }
+    } catch (err) {
+      healthStatus.checks.mongodb = 'error';
+      healthStatus.status = 'degraded';
+    }
+
+    // Return 200 even if degraded (service is running, DBs might be temporarily unavailable)
+    res.status(200).json(healthStatus);
+  } catch (err) {
+    console.error('Health check error:', err);
+    res.status(503).json({
+      status: 'error',
+      timestamp: new Date().toISOString(),
+      message: 'Health check failed'
+    });
+  }
+});
+
 app.get('/', (req, res) => {
   res.send('Servidor Express activo');
 });
