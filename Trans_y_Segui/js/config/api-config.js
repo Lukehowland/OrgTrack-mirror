@@ -12,10 +12,14 @@
 // Global API configuration object
 window.API_CONFIG = {
   // Main API URL (auth, users, shipments, etc.)
-  MAIN_API: 'https://api-4g7v.onrender.com/api',
+  // LOCAL DEVELOPMENT: http://localhost:8000/api
+  // PRODUCTION: https://api-4g7v.onrender.com/api
+  MAIN_API: 'http://localhost:8000/api',
 
   // Products API URL (products, categories, packaging)
-  PRODUCTS_API: 'http://34.176.239.91:8080/',
+  // LOCAL DEVELOPMENT: http://localhost:8000/api (mismo que MAIN_API)
+  // PRODUCTION: http://34.176.239.91:8080/
+  PRODUCTS_API: 'http://localhost:8000/api/',
 };
 
 /**
